@@ -1,8 +1,8 @@
 import { Mail, Phone, MapPin } from "lucide-react";
 
-export function Sidebar() {
+export function ProfileComponent() {
   return (
-    <aside className="w-full overflow-hidden bg-zinc-900 text-white shadow-xl border-2 border-zinc-800 rounded-2xl cursor-default">
+    <aside className="w-full h-fit overflow-hidden bg-zinc-900 text-white shadow-xl border-2 border-zinc-800 rounded-2xl cursor-default">
       <div className="h-20 bg-gradient-to-r from-emerald-500 to-emerald-700" />
 
       <div className="px-6 pb-6 -mt-6">
