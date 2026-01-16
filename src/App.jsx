@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
-import { Header } from "./Components/Header";
-import { Body } from "./Components/Body/Body";
+import { Header } from "./Components/HeaderComponent";
+import { Body } from "./Components/Body/BodyComponent";
 
 const App = () => {
   return (
