@@ -1,11 +1,11 @@
 import { Post } from "./Post";
 
-export function Timeline() {
+export function Timeline({ role }) {
   return (
     <div>
       <Post
         author="Pedro Paulo"
-        role="Web Developer"
+        role={role}
         subject="Faaala pessoal"
         content={
           <>

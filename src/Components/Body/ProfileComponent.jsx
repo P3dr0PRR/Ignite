@@ -1,6 +1,6 @@
 import { Mail, Phone, MapPin } from "lucide-react";
 
-export function ProfileComponent() {
+export function ProfileComponent({ role }) {
   return (
     <aside className="w-full h-fit overflow-hidden bg-zinc-900 text-white shadow-xl border-2 border-zinc-800 rounded-2xl cursor-default">
       <div className="h-20 bg-gradient-to-r from-emerald-500 to-emerald-700" />
@@ -16,7 +16,7 @@ export function ProfileComponent() {
         <h2 className="mt-3 font-bold text-xl leading-tight">Pedro Paulo</h2>
 
         <span className="mt-2 inline-flex w-fit rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 text-sm hover:scale-105 transition-transform duration-300">
-          Frontend Developer
+          {role}
         </span>
 
         <div className="mt-5 rounded-xl bg-zinc-800/60 border border-zinc-700 p-4 space-y-3">

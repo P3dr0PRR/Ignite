@@ -5,9 +5,9 @@ import { Body } from "./Components/Body/BodyComponent";
 
 const App = () => {
   return (
-    <div className="bg-gray-900 min-h-screen">
+    <div className="bg-gray-900 min-h-screen outline-none">
       <Header />
-      <Body />
+      <Body role="Frontend Developer" />
     </div>
   );
 };
