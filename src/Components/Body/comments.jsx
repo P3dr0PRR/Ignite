@@ -1,0 +1,35 @@
+import { Trash2, ThumbsUp } from "lucide-react";
+
+export function Comments() {
+  return (
+    <div className="my-4 ">
+      <div className="flex ">
+        <img
+          src="https://avatars.githubusercontent.com/u/171452344?v=4"
+          alt="Avatar do usuário"
+          className="h-10 w-10 rounded-xl"
+        />
+        <header className="ml-4 flex flex-col w-full bg-gray-700 p-2 rounded-lg">
+          <div className="flex">
+            <div className="flex flex-col ">
+              {" "}
+              <strong className="font-bold text-white">Pedro Paulo</strong>
+              <time className="text-sm text-zinc-400">Cerca de 1h atrás</time>
+            </div>
+            <button className="ml-auto text-zinc-400 hover:text-red-500">
+              <Trash2 size={20} />
+            </button>
+          </div>
+          <p className="mt-4 text-gray-300">Muito bom Devon, parabéns!! 👏👏</p>
+
+          <div className="flex items-center gap-2 text-zinc-100">
+            <button className="flex gap-2 my-4  hover:text-emerald-400">
+              <ThumbsUp size={20} /> Aplaudir
+            </button>
+            <span className="text-sm before:content-['•'] before:mr-2">20</span>
+          </div>
+        </header>
+      </div>
+    </div>
+  );
+}

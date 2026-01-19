@@ -1,7 +1,9 @@
+import { Comments } from "./comments";
+
 export function Post({ author, role, assunt, content, hashtags }) {
   return (
-    <article className="my-6 border-b border-gray-700 pb-6 ">
-      <header className="flex flex-col-reverse md:flex-row justify-between md:items-center cursor-default mb-4">
+    <article className="my-2 border-b border-gray-700 pb-6 ">
+      <header className="flex flex-col-reverse md:flex-row justify-between md:items-center cursor-default mb-2">
         <div className="flex">
           <img
             src="https://avatars.githubusercontent.com/u/171452344?v=4"
@@ -44,6 +46,10 @@ export function Post({ author, role, assunt, content, hashtags }) {
           </button>
         </footer>
       </form>
+
+      <div>
+        <Comments />
+      </div>
     </article>
   );
 }

@@ -2,7 +2,7 @@ import { Post } from "./Post";
 
 export function Timeline({ role }) {
   return (
-    <div>
+    <div className="cursor-default">
       <Post
         author="Pedro Paulo"
         role={role}
