@@ -20,13 +20,18 @@ export function Comments() {
               <Trash2 size={20} />
             </button>
           </div>
-          <p className="mt-4 text-gray-300">Muito bom Devon, parabéns!! 👏👏</p>
+          <p className="mt-4 text-gray-300 text-center md:text-left">
+            Muito bom Devon, parabéns!! 👏👏
+          </p>
 
-          <div className="flex items-center gap-2 text-zinc-100">
-            <button className="flex gap-2 my-4  hover:text-emerald-400">
+          <div className="my-4 flex justify-center items-center md:justify-start md:items-start text-zinc-100">
+            <button className="flex gap-2 hover:text-emerald-400">
               <ThumbsUp size={20} /> Aplaudir
             </button>
-            <span className="text-sm before:content-['•'] before:mr-2">20</span>
+
+            <span className="text-sm text-zinc-400 before:content-['•'] before:mx-2">
+              20
+            </span>
           </div>
         </header>
       </div>

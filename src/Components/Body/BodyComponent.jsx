@@ -1,14 +1,22 @@
 import { ProfileComponent } from "./ProfileComponent";
-import { Timeline } from "./TimelineComponent";
-export function Body({ role }) {
+import { Post } from "./Post";
+
+export function Body({ posts }) {
   return (
-    <div className="grid md:grid-cols-3 gap-[2rem] text-whitemt-6 mx-12 items-start">
-      <aside className="bg-gray-800 rounded-2xl hidden md:flex justify-center items-start h-fit hover:scale-105 transition-transform duration-300">
-        <ProfileComponent role={role} />
+    <div className="flex gap-8 mt-6 mx-12 items-start">
+      <aside className="bg-gray-800 rounded-2xl hidden md:flex justify-center items-start h-fit hover:scale-105 transition-transform duration-300 w-1/4">
+        <ProfileComponent author={posts[0].author} />
       </aside>
 
-      <main className="bg-gray-800 col-span-2 p-4 rounded-xl">
-        <Timeline role={role} />
+      <main className="flex-1">
+        {posts.map((post) => (
+          <Post
+            key={post.id}
+            author={post.author}
+            content={post.content}
+            publishedAt={post.publishedAt}
+          />
+        ))}
       </main>
     </div>
   );
