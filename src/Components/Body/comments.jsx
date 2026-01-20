@@ -1,6 +1,13 @@
 import { Trash2, ThumbsUp } from "lucide-react";
 
-export function Comments() {
+export function Comments({ comentedAt }) {
+  const ComentedDateTimeFormat = new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(comentedAt);
+
   return (
     <div className="my-4 ">
       <div className="flex ">
@@ -14,7 +21,13 @@ export function Comments() {
             <div className="flex flex-col ">
               {" "}
               <strong className="font-bold text-white">Pedro Paulo</strong>
-              <time className="text-sm text-zinc-400">Cerca de 1h atrás</time>
+              <time
+                className="text-sm text-zinc-400"
+                title={ComentedDateTimeFormat}
+                dateTime={ComentedDateTimeFormat}
+              >
+                {ComentedDateTimeFormat}
+              </time>
             </div>
             <button className="ml-auto text-zinc-400 hover:text-red-500">
               <Trash2 size={20} />

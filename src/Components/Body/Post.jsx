@@ -83,7 +83,7 @@ export function Post({ author, content, publishedAt }) {
         </footer>
       </form>
 
-      <Comments />
+      <Comments comentedAt={new Date()} />
     </article>
   );
 }
