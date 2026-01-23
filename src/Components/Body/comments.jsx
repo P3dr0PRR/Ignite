@@ -1,5 +1,6 @@
 import { Trash2, ThumbsUp } from "lucide-react";
 import { func } from "prop-types";
+import { useState } from "react";
 
 export function Comments({ commentedAt, comment, setcomments, index }) {
   const ComentedDateTimeFormat = new Intl.DateTimeFormat("pt-BR", {
@@ -12,6 +13,16 @@ export function Comments({ commentedAt, comment, setcomments, index }) {
   function handleDeleteComment() {
     setcomments((prevComments) => prevComments.filter((_, i) => i !== index));
   }
+
+  const [likeCount, setLikeCount] = useState(0);
+
+  function addLike() {
+    setLikeCount(likeCount + 1);
+    setClapped(true);
+  }
+
+  const [clapped, setClapped] = useState(false);
+
   return (
     <div className="my-4 ">
       <div className="flex ">
@@ -44,13 +55,20 @@ export function Comments({ commentedAt, comment, setcomments, index }) {
             {comment}
           </p>
 
-          <div className="my-4 flex justify-center items-center md:justify-start md:items-start text-zinc-100">
-            <button className="flex gap-2 hover:text-emerald-400">
+          <div className="my-4 flex justify-center items-center md:justify-start md:items-start text-zinc-100 gap-2">
+            <button
+              className={`flex gap-2 hover:text-emerald-400 ${clapped ? "text-emerald-400" : ""}`}
+              onClick={addLike}
+            >
               <ThumbsUp size={20} /> Aplaudir
             </button>
 
-            <span className="text-sm text-zinc-400 before:content-['•'] before:mx-2">
-              20
+            <span className="text-sm text-zinc-400 before:mx-1 gap-2">
+              {likeCount && (
+                <span className="before:content-['•'] before:mr-2">
+                  {likeCount} <span className="">👏</span>{" "}
+                </span>
+              )}
             </span>
           </div>
         </header>
