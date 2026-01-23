@@ -1,13 +1,17 @@
 import { Trash2, ThumbsUp } from "lucide-react";
+import { func } from "prop-types";
 
-export function Comments({ comentedAt }) {
+export function Comments({ commentedAt, comment, setcomments, index }) {
   const ComentedDateTimeFormat = new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",
     month: "long",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(comentedAt);
+  }).format(commentedAt);
 
+  function handleDeleteComment() {
+    setcomments((prevComments) => prevComments.filter((_, i) => i !== index));
+  }
   return (
     <div className="my-4 ">
       <div className="flex ">
@@ -29,12 +33,15 @@ export function Comments({ comentedAt }) {
                 {ComentedDateTimeFormat}
               </time>
             </div>
-            <button className="ml-auto text-zinc-400 hover:text-red-500">
+            <button
+              onClick={handleDeleteComment}
+              className="ml-auto text-zinc-400 hover:text-red-500"
+            >
               <Trash2 size={20} />
             </button>
           </div>
           <p className="mt-4 text-gray-300 text-center md:text-left">
-            Muito bom Devon, parabéns!! 👏👏
+            {comment}
           </p>
 
           <div className="my-4 flex justify-center items-center md:justify-start md:items-start text-zinc-100">

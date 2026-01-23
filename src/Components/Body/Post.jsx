@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Comments } from "./comments";
 
 export function Post({ author, content, publishedAt }) {
@@ -7,6 +8,28 @@ export function Post({ author, content, publishedAt }) {
     hour: "2-digit",
     minute: "2-digit",
   }).format(publishedAt);
+
+  const [comments, setcomments] = useState(["Post muito bacana, hein?!"]);
+
+  const [newCommentText, setNewCommentText] = useState("");
+
+  const isNewCommentEmpty = newCommentText.length === 0;
+  console.log(newCommentText);
+
+  function handleNewCommentChange(event) {
+    setNewCommentText(event.target.value);
+  }
+
+  function handleCreateNewComment(event) {
+    event.preventDefault();
+
+    const newCommentText = event.target.comment.value;
+
+    setcomments([...comments, newCommentText]);
+    setNewCommentText("");
+
+    event.target.comment.value = "";
+  }
 
   return (
     <article className="my-2 border-b border-gray-700 pb-6">
@@ -23,7 +46,6 @@ export function Post({ author, content, publishedAt }) {
           </div>
         </div>
 
-        {/*AQUI*/}
         <time
           className="text-gray-400 mb-4 text-sm"
           title={publishedDateTimeFormat}
@@ -33,7 +55,7 @@ export function Post({ author, content, publishedAt }) {
         </time>
       </header>
 
-      <div className="text-zinc-100 gap-4 flex flex-col">
+      <div className="text-zinc-100 gap-4 flex flex-col items-start">
         {content.map((item, index) => {
           if (item.type === "paragraph") {
             return <p key={index}>{item.content}</p>;
@@ -46,7 +68,7 @@ export function Post({ author, content, publishedAt }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-400 font-semibold hover:underline"
+                className="inline-block text-blue-400 font-semibold hover:underline px-2 py-1"
               >
                 {item.content}
               </a>
@@ -65,25 +87,42 @@ export function Post({ author, content, publishedAt }) {
         })}
       </div>
 
-      <form className="group block mt-6">
+      <form className="group block mt-6" onSubmit={handleCreateNewComment}>
         <h1 className="mb-4 font-bold text-white">Deixe seu feedback</h1>
 
         <textarea
+          name="comment"
+          value={newCommentText}
+          onChange={handleNewCommentChange}
+          required
           placeholder="Deixe seu comentário"
           className="w-full bg-gray-800 border border-gray-700 rounded-lg p-4 text-gray-100 resize-none focus:border-emerald-400 focus:ring-emerald-400 focus:outline-none"
         />
 
         <footer className="hidden group-focus-within:block">
           <button
+            disabled={isNewCommentEmpty}
             type="submit"
-            className="mt-4 bg-emerald-600 text-gray-100 font-semibold px-4 py-2 rounded-lg hover:bg-emerald-500 transition-all"
+            className="mt-4 bg-emerald-600 text-gray-100 font-semibold px-4 py-2 rounded-lg hover:bg-emerald-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Publicar
           </button>
         </footer>
       </form>
 
-      <Comments comentedAt={new Date()} />
+      <div>
+        {comments.map((comment, index) => {
+          return (
+            <Comments
+              key={index}
+              comment={comment}
+              commentedAt={new Date()}
+              setcomments={setcomments}
+              index={index}
+            />
+          );
+        })}
+      </div>
     </article>
   );
 }
