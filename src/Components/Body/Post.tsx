@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { Comments } from "./comments";
+import { Author, Content } from "../../types";
 
-export function Post({ author, content, publishedAt }) {
+interface PostProps {
+  author: Author;
+  content: Content[];
+  publishedAt: Date;
+}
+
+export function Post({ author, content, publishedAt }: PostProps) {
   const publishedDateTimeFormat = new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",
     month: "long",
@@ -16,11 +23,11 @@ export function Post({ author, content, publishedAt }) {
   const isNewCommentEmpty = newCommentText.length === 0;
   console.log(newCommentText);
 
-  function handleNewCommentChange(event) {
+  function handleNewCommentChange(event: React.ChangeEvent<HTMLTextAreaElement>) {
     setNewCommentText(event.target.value);
   }
 
-  function handleCreateNewComment(event) {
+  function handleCreateNewComment(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const newCommentText = event.target.comment.value;

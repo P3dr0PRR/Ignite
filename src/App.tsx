@@ -1,7 +1,8 @@
 import { Header } from "./Components/HeaderComponent";
 import { Body } from "./Components/Body/BodyComponent";
+import { Post } from "./types";
 
-const posts = [
+const posts: Post[] = [
   {
     id: 1,
     author: {

@@ -1,7 +1,12 @@
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Avatar } from "./Avatar";
+import { Author } from "../../types";
 
-export function ProfileComponent({ author }) {
+interface ProfileComponentProps {
+  author: Author;
+}
+
+export function ProfileComponent({ author }: ProfileComponentProps) {
   return (
     <aside className="w-full h-fit overflow-hidden bg-zinc-900 text-white shadow-xl border-2 border-zinc-800 rounded-2xl cursor-default">
       <div className="h-20 bg-gradient-to-r from-emerald-500 to-emerald-700" />

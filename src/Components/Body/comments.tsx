@@ -1,8 +1,14 @@
 import { Trash2, ThumbsUp } from "lucide-react";
-import { func } from "prop-types";
 import { useState } from "react";
 
-export function Comments({ commentedAt, comment, setcomments, index }) {
+interface CommentsProps {
+  commentedAt: Date;
+  comment: string;
+  setcomments: React.Dispatch<React.SetStateAction<string[]>>;
+  index: number;
+}
+
+export function Comments({ commentedAt, comment, setcomments, index }: CommentsProps) {
   const ComentedDateTimeFormat = new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",
     month: "long",
@@ -17,7 +23,9 @@ export function Comments({ commentedAt, comment, setcomments, index }) {
   const [likeCount, setLikeCount] = useState(0);
 
   function addLike() {
-    setLikeCount(likeCount + 1);
+    setLikeCount((state) => {
+      return state + 1;
+    });
     setClapped(true);
   }
 
